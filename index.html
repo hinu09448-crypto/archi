@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A little letter for Akkalu ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #2b0a18, #651b35, #a83255);
+    color: #fff5f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+#countdown {
+    font-size: 1.3rem;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.envelope {
+    margin: 30px auto;
+    width: 230px;
+    height: 150px;
+    background: #f6cbd6;
+    border-radius: 8px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 10px 30px #1a0610;
+    transition: transform 0.3s;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 85px solid #e9aabd;
+    z-index: 2;
+}
+
+.envelope-text {
+    position: absolute;
+    bottom: 25px;
+    width: 100%;
+    color: #7a1838;
+    font-weight: bold;
+    z-index: 3;
+}
+
+button {
+    border: none;
+    background: #ffd6e1;
+    color: #741b3b;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: white;
+}
+
+.letter {
+    display: none;
+    background: #fff8f5;
+    color: #49202d;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: left;
+    line-height: 1.85;
+    margin-top: 25px;
+    box-shadow: 0 10px 35px #1a0610;
+    animation: appear 1s ease;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #a83255;
+    margin-bottom: 20px;
+}
+
+.letter p {
+    margin-bottom: 17px;
+}
+
+.letter strong {
+    color: #a83255;
+}
+
+.signature {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 25px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 600px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .letter {
+        padding: 20px;
+        font-size: 0.95rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>For you, Akkalu ♡</h1>
+
+    <p class="subtitle">
+        A little letter for my forever partner in crime! ❤️
+    </p>
+
+    <div id="countdown"></div>
+
+    <div class="envelope" id="envelope">
+        <div class="envelope-text">A letter for Akkalu ❤️</div>
+    </div>
+
+    <button id="openButton" onclick="openLetter()">
+        Open your letter 💌
+    </button>
+
+    <div class="letter" id="letter">
+
+        <h2>Dear Akkalu, ❤️</h2>
+
+        <p>
+        Neeku letter kaava?? Life long naathone untav ga,
+        so congratulations on your lifetime subscription! 😂❤️
+        No cancellations, no refunds, no exchanges, automatic renewal forever!
+        </p>
+
+        <p>
+        Let's make more memories, go on more trips, fight over silly things,
+        irritate each other, pull each other's legs, and create countless
+        more stories to laugh about.
+        </p>
+
+        <p>
+        No matter how much we fight or irritate each other,
+        you're stuck with me for life. Sorry, no escape! 😂
+        </p>
+
+        <p>
+        <strong>
+        Here's to more sister adventures, endless madness,
+        and a lifetime of being each other's headache!
+        Let's rock 2027 together! 🥂❤️✨
+        </strong>
+        </p>
+
+        <p class="signature">
+            Forever your partner in crime,<br>
+            ❤️✨
+        </p>
+
+    </div>
+
+</div>
+
+<audio id="audio" loop preload="auto">
+    <source src="./song.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const unlock = new Date("2027-01-01T00:00:00+05:30").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = unlock - now;
+    const countdown = document.getElementById("countdown");
+
+    if (distance <= 0) {
+        countdown.innerHTML = "It's time! Happy New Year 2027! ❤️✨";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    countdown.innerHTML =
+        `Opening in ${days}d ${hours}h ${minutes}m ${seconds}s ❤️`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+async function openLetter() {
+    const now = new Date().getTime();
+
+    if (now < unlock) {
+        alert("Not yet! Your letter unlocks at midnight on New Year. ❤️");
+        return;
+    }
+
+    document.getElementById("letter").style.display = "block";
+    document.getElementById("envelope").style.display = "none";
+    document.getElementById("openButton").style.display = "none";
+
+    const audio = document.getElementById("audio");
+
+    try {
+        await audio.play();
+    } catch (error) {
+        console.log("Audio playback was blocked:", error);
+    }
+}
+</script>
+
+</body>
+</html>
